@@ -1,0 +1,48 @@
+.section-title {
+  margin: 24rpx 24rpx 16rpx;
+  font-size: 30rpx;
+  font-weight: 600;
+}
+
+.card {
+  margin: 0 24rpx 24rpx;
+}
+
+.list-row {
+  display: flex;
+  padding: 12rpx 0;
+  border-bottom: 1px solid #2f3a4a;
+}
+
+.list-row:last-child {
+  border-bottom: none;
+}
+
+.tag {
+  background: #4b3f1a;
+  color: #f8d98a;
+  border-radius: 8rpx;
+  padding: 4rpx 10rpx;
+  font-size: 22rpx;
+  margin-right: 12rpx;
+  height: 40rpx;
+  line-height: 32rpx;
+}
+
+.list-main {
+  flex: 1;
+}
+
+.meta {
+  color: #98a2b3;
+  font-size: 24rpx;
+  margin-top: 6rpx;
+}
+
+.empty,
+.hint {
+  color: #98a2b3;
+  font-size: 26rpx;
+  text-align: center;
+  padding: 24rpx;
+}

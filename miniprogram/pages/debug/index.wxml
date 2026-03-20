@@ -1,0 +1,186 @@
+<view class="container">
+  <view class="header">
+    <text class="title">系统调试工具</text>
+    <text class="subtitle">用于诊断系统性能和连接问题</text>
+  </view>
+
+  <!-- 标签页导航 -->
+  <view class="tabs">
+    <view 
+      class="tab {{currentTab === 'cloud' ? 'active' : ''}}" 
+      data-tab="cloud" 
+      bindtap="onTabChange"
+    >
+      云函数测试
+    </view>
+    <view 
+      class="tab {{currentTab === 'cache' ? 'active' : ''}}" 
+      data-tab="cache" 
+      bindtap="onTabChange"
+    >
+      缓存管理
+    </view>
+    <view 
+      class="tab {{currentTab === 'performance' ? 'active' : ''}}" 
+      data-tab="performance" 
+      bindtap="onTabChange"
+    >
+      性能监控
+    </view>
+  </view>
+
+  <!-- 云函数测试标签页 -->
+  <view wx:if="{{currentTab === 'cloud'}}">
+    <view class="card">
+      <view class="section-title">测试说明</view>
+      <view class="section-content">
+        <text>此工具将测试关键云函数是否能正常调用。请按以下步骤操作：</text>
+        <view class="steps">
+          <text>1. 确保微信开发者工具已登录</text>
+          <text>2. 确保云开发环境已开通</text>
+          <text>3. 确保云函数已部署（上传并安装依赖）</text>
+          <text>4. 确保数据库集合已创建并导入数据</text>
+        </view>
+      </view>
+    </view>
+
+  <view class="card">
+    <view class="section-title">测试操作</view>
+    <button class="btn-test" bindtap="testCloudFunctions" disabled="{{loading}}">
+      {{loading ? '测试中...' : '开始测试云函数'}}
+    </button>
+    
+    <button class="btn-copy" bindtap="copyResults" disabled="{{!testResults.length}}">
+      复制测试结果
+    </button>
+  </view>
+
+  <view class="card" wx:if="{{testResults.length}}">
+    <view class="section-title">测试结果</view>
+    <view class="results">
+      <view class="result-item" wx:for="{{testResults}}" wx:key="name">
+        <view class="result-header">
+          <text class="func-name">{{item.name}}</text>
+          <text class="func-status {{item.status.includes('✅') ? 'success' : 'error'}}">
+            {{item.status}}
+          </text>
+        </view>
+        <view class="func-result">{{item.result}}</view>
+        <view class="func-time">{{item.time}}</view>
+      </view>
+    </view>
+  </view>
+
+    <view class="card">
+      <view class="section-title">测试操作</view>
+      <button class="btn-test" bindtap="testCloudFunctions" disabled="{{loading}}">
+        {{loading ? '测试中...' : '开始测试云函数'}}
+      </button>
+      
+      <button class="btn-copy" bindtap="copyResults" disabled="{{!testResults.length}}">
+        复制测试结果
+      </button>
+    </view>
+
+    <view class="card" wx:if="{{testResults.length}}">
+      <view class="section-title">测试结果</view>
+      <view class="results">
+        <view class="result-item" wx:for="{{testResults}}" wx:key="name">
+          <view class="result-header">
+            <text class="func-name">{{item.name}}</text>
+            <text class="func-status {{item.status.includes('✅') ? 'success' : 'error'}}">
+              {{item.status}}
+            </text>
+          </view>
+          <view class="func-result">{{item.result}}</view>
+          <view class="func-time">{{item.time}}</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="section-title">常见问题排查</view>
+      <view class="section-content">
+        <text class="problem">❌ 所有函数都失败：</text>
+        <text>1. 检查环境ID是否匹配（app.js vs 云控制台）</text>
+        <text>2. 检查是否已开通云开发</text>
+        
+        <text class="problem">❌ 部分函数失败：</text>
+        <text>1. 检查对应云函数是否已部署</text>
+        <text>2. 运行: node cloudfunctions/sync-shared.js</text>
+        
+        <text class="problem">✅ 函数成功但无数据：</text>
+        <text>1. 检查数据库集合是否已创建</text>
+        <text>2. 从 seed-data.json 导入数据</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 缓存管理标签页 -->
+  <view wx:if="{{currentTab === 'cache'}}">
+    <view class="card">
+      <view class="section-title">缓存统计</view>
+      <view class="cache-stats" wx:if="{{cacheStats}}">
+        <view class="stat-item">
+          <text class="stat-label">命中次数:</text>
+          <text class="stat-value">{{cacheStats.hits}}</text>
+        </view>
+        <view class="stat-item">
+          <text class="stat-label">未命中次数:</text>
+          <text class="stat-value">{{cacheStats.misses}}</text>
+        </view>
+        <view class="stat-item">
+          <text class="stat-label">命中率:</text>
+          <text class="stat-value">{{cacheStats.hitRate}}</text>
+        </view>
+        <view class="stat-item">
+          <text class="stat-label">缓存条目:</text>
+          <text class="stat-value">{{cacheStats.memoryCacheSize}}</text>
+        </view>
+        <view class="stat-item">
+          <text class="stat-label">淘汰次数:</text>
+          <text class="stat-value">{{cacheStats.evictions}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="section-title">缓存操作</view>
+      <view class="cache-actions">
+        <button class="cache-btn" bindtap="clearCache">清空所有缓存</button>
+        <button class="cache-btn" bindtap="testCachePerformance">性能测试</button>
+        <button class="cache-btn" bindtap="loadCacheStats">刷新统计</button>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="section-title">缓存说明</view>
+      <view class="section-content">
+        <text>缓存系统提供数据本地存储功能，减少网络请求：</text>
+        <view class="steps">
+          <text>• 内存缓存：快速访问，应用关闭后消失</text>
+          <text>• 持久化缓存：存储到本地，重启后保留</text>
+          <text>• 自动过期：默认5分钟，可自定义</text>
+          <text>• 智能淘汰：空间不足时自动清理旧缓存</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 性能监控标签页 -->
+  <view wx:if="{{currentTab === 'performance'}}">
+    <view class="card">
+      <view class="section-title">系统性能</view>
+      <view class="section-content">
+        <text>性能监控功能开发中...</text>
+        <text>计划功能：</text>
+        <view class="steps">
+          <text>• 页面加载时间统计</text>
+          <text>• 网络请求性能分析</text>
+          <text>• 内存使用监控</text>
+          <text>• 错误率统计</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

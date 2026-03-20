@@ -1,0 +1,24 @@
+page {
+  background: #141a24;
+  color: #e8ecf2;
+  font-size: 28rpx;
+}
+
+.card {
+  background: #1c2433;
+  border-radius: 20rpx;
+  padding: 24rpx;
+  margin: 24rpx;
+}
+
+.section-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  margin: 24rpx;
+}
+
+.empty {
+  text-align: center;
+  color: #98a2b3;
+  padding: 60rpx 0;
+}

@@ -1,0 +1,16 @@
+<view class="section-title">发布通知公告</view>
+<view class="card form">
+  <view class="label">标签</view>
+  <input class="input" placeholder="如：重要、活动" value="{{tag}}" bindinput="onTagInput" />
+  <view class="label">标题</view>
+  <input class="input" placeholder="通知标题" value="{{title}}" bindinput="onTitleInput" />
+  <view class="label">正文</view>
+  <textarea
+    class="textarea"
+    placeholder="全体可见的正文内容"
+    value="{{content}}"
+    maxlength="8000"
+    bindinput="onContentInput"
+  />
+  <button class="btn-save" bindtap="onSubmit">发布</button>
+</view>

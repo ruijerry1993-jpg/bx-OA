@@ -1,0 +1,8 @@
+{
+  "name": "submitApplyOrder",
+  "version": "1.0.0",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "3.0.4"
+  }
+}

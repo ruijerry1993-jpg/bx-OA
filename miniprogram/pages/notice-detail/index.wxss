@@ -1,0 +1,29 @@
+.empty {
+  color: #98a2b3;
+  font-size: 26rpx;
+  text-align: center;
+  padding: 48rpx;
+}
+
+.detail-card {
+  margin: 24rpx;
+}
+
+.detail-title {
+  font-size: 34rpx;
+  font-weight: 600;
+  margin-bottom: 16rpx;
+}
+
+.detail-meta {
+  color: #98a2b3;
+  font-size: 24rpx;
+  margin-bottom: 24rpx;
+}
+
+.detail-body {
+  font-size: 28rpx;
+  line-height: 1.65;
+  color: #e8ecf2;
+  white-space: pre-wrap;
+}

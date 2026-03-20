@@ -1,0 +1,44 @@
+{
+  "verifiedAt": "2026-03-20T20:11:52.385Z",
+  "totalFiles": 6,
+  "validFiles": 6,
+  "warningCount": 1,
+  "results": [
+    {
+      "collection": "departments",
+      "status": "valid",
+      "count": 1,
+      "warnings": 0
+    },
+    {
+      "collection": "users",
+      "status": "valid",
+      "count": 2,
+      "warnings": 1
+    },
+    {
+      "collection": "services",
+      "status": "valid",
+      "count": 4,
+      "warnings": 0
+    },
+    {
+      "collection": "notices",
+      "status": "valid",
+      "count": 1,
+      "warnings": 0
+    },
+    {
+      "collection": "messages",
+      "status": "valid",
+      "count": 1,
+      "warnings": 0
+    },
+    {
+      "collection": "configs",
+      "status": "valid",
+      "count": 1,
+      "warnings": 0
+    }
+  ]
+}

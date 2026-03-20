@@ -1,0 +1,41 @@
+[
+  {
+    "_openid": "oLRpJ16gW3twdp3qSCDGsAheu0H8",
+    "registrationStatus": "APPROVED",
+    "_id": "user_demo_001",
+    "userNo": "88012",
+    "realName": "解锐",
+    "birthDate": "1993-08",
+    "passportNo": "P1234567",
+    "deptId": "dept_bg",
+    "deptName": "BG室",
+    "identity": "普通馆员",
+    "avatarUrl": "",
+    "roleCodes": [
+      "staff",
+      "super_admin"
+    ],
+    "status": 1,
+    "createdAt": "2026-03-19T00:00:00.000Z",
+    "updatedAt": "2026-03-19T00:00:00.000Z"
+  },
+  {
+    "_openid": "请替换为普通用户OPENID",
+    "registrationStatus": "PENDING",
+    "_id": "user_demo_002",
+    "userNo": "88013",
+    "realName": "李四",
+    "birthDate": "1992-08",
+    "passportNo": "P7654321",
+    "deptId": "dept_bg",
+    "deptName": "BG室",
+    "identity": "普通馆员",
+    "avatarUrl": "",
+    "roleCodes": [
+      "staff"
+    ],
+    "status": 1,
+    "createdAt": "2026-03-19T00:00:00.000Z",
+    "updatedAt": "2026-03-19T00:00:00.000Z"
+  }
+]

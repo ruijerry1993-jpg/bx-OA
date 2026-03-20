@@ -1,0 +1,49 @@
+{
+  "generatedAt": "2026-03-20T20:10:39.406Z",
+  "tool": "database-split-tool-v1.0",
+  "sourceFile": "seed-data.json",
+  "collections": [
+    {
+      "collection": "departments",
+      "file": "departments.json",
+      "count": 1,
+      "description": "部门数据",
+      "importOrder": 1
+    },
+    {
+      "collection": "users",
+      "file": "users.json",
+      "count": 2,
+      "description": "用户数据",
+      "importOrder": 2
+    },
+    {
+      "collection": "services",
+      "file": "services.json",
+      "count": 4,
+      "description": "服务数据",
+      "importOrder": 3
+    },
+    {
+      "collection": "notices",
+      "file": "notices.json",
+      "count": 1,
+      "description": "通知公告",
+      "importOrder": 4
+    },
+    {
+      "collection": "messages",
+      "file": "messages.json",
+      "count": 1,
+      "description": "站内消息",
+      "importOrder": 5
+    },
+    {
+      "collection": "configs",
+      "file": "configs.json",
+      "count": 1,
+      "description": "系统配置",
+      "importOrder": 6
+    }
+  ]
+}

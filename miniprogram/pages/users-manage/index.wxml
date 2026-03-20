@@ -1,0 +1,44 @@
+<view class="section-title">全部用户</view>
+
+<view wx:if="{{loading}}" class="empty">加载中…</view>
+<view wx:elif="{{!list.length}}" class="empty">暂无用户数据</view>
+
+<scroll-view wx:else scroll-y class="scroll" enable-back-to-top>
+  <view class="card user-row" wx:for="{{list}}" wx:key="userId" data-id="{{item.userId}}" bindtap="onOpenEdit">
+    <view class="row-top">
+      <text class="uname">{{item.realName || '未命名'}}</text>
+      <text class="badge" wx:if="{{item.isSuperAdmin}}">超管</text>
+    </view>
+    <view class="meta">{{item.deptName}} · {{item.identity}} · 工号 {{item.userNo}}</view>
+    <view class="meta status">状态：{{item.registrationStatus}}</view>
+  </view>
+</scroll-view>
+
+<view class="mask" wx:if="{{showEdit}}" catchtouchmove="noop" bindtap="onCloseEdit">
+  <view class="panel card" catchtap="noop">
+    <view class="panel-title">编辑用户 · {{editForm.realName}}</view>
+    <picker mode="selector" range="{{statusLabels}}" value="{{editForm.statusIndex}}" bindchange="onPickStatus">
+      <view class="picker-line">审核状态：{{statusLabels[editForm.statusIndex]}}</view>
+    </picker>
+    <view class="switch-line">
+      <text>超级管理员</text>
+      <switch checked="{{editForm.isSuperAdmin}}" bindchange="onToggleSuper" color="#c9a227" />
+    </view>
+    <view class="switch-line">
+      <text>可发布通知公告</text>
+      <switch checked="{{editForm.noticePublisher}}" bindchange="onToggleNoticePublisher" color="#c9a227" />
+    </view>
+    <view class="switch-line">
+      <text>厨师（可编菜单）</text>
+      <switch checked="{{editForm.isChef}}" bindchange="onToggleChef" color="#c9a227" />
+    </view>
+    <view class="switch-line">
+      <text>会计主管（可编菜单）</text>
+      <switch checked="{{editForm.isAccountingSupervisor}}" bindchange="onToggleAccounting" color="#c9a227" />
+    </view>
+    <view class="panel-actions">
+      <button class="btn-cancel" bindtap="onCloseEdit">取消</button>
+      <button class="btn-save" bindtap="onSaveEdit">保存</button>
+    </view>
+  </view>
+</view>

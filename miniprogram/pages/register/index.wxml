@@ -1,0 +1,44 @@
+<view class="section-title">注册与审核</view>
+
+<view wx:if="{{showDevOpenidHint && !isSuperAdmin}}" class="card dev-hint">
+  <view class="dev-hint-text">开发/体验环境：请将云数据库 users 中管理员文档的 _openid 设为下方复制的值，并含 roleCodes: super_admin。改库后请点「刷新登录状态」。</view>
+  <button class="dev-hint-btn" bindtap="onCopyDevOpenId">复制当前 OpenID</button>
+  <button class="dev-hint-btn dev-hint-btn-secondary" bindtap="refreshAfterDbChange">刷新登录状态</button>
+</view>
+
+<view wx:if="{{!isSuperAdmin}}">
+  <view class="card" wx:if="{{registrationStatus === 'UNREGISTERED' || registrationStatus === 'REJECTED'}}">
+    <view class="tip">首次登录请补充个人信息，提交后由管理员审核。</view>
+    <input class="input" placeholder="姓名" data-field="realName" bindinput="onInput" />
+    <input class="input" placeholder="出生年月，如 1990-01" data-field="birthDate" bindinput="onInput" />
+    <input class="input" placeholder="护照号码" data-field="passportNo" bindinput="onInput" />
+    <picker mode="selector" range="{{deptOptions}}" bindchange="onPickDept">
+      <view class="picker">所属部门：{{form.deptName}}</view>
+    </picker>
+    <picker mode="selector" range="{{identityOptions}}" bindchange="onPickIdentity">
+      <view class="picker">身份：{{form.identity}}</view>
+    </picker>
+    <button class="submit" bindtap="onSubmit">提交注册申请</button>
+  </view>
+
+  <view class="card" wx:if="{{registrationStatus === 'PENDING'}}">
+    <view class="status">您的账号已提交，当前状态：待审核</view>
+  </view>
+</view>
+
+<view wx:if="{{isSuperAdmin}}">
+  <view class="card">
+    <view class="admin-title">待审核用户</view>
+    <view class="empty" wx:if="{{!pendingList.length}}">暂无待审核记录</view>
+    <view class="audit-item" wx:for="{{pendingList}}" wx:key="_id">
+      <view class="audit-main">
+        <view class="name">{{item.realName}}（{{item.identity}}）</view>
+        <view class="meta">{{item.deptName}} · {{item.birthDate}} · {{item.passportNo}}</view>
+      </view>
+      <view class="actions">
+        <button class="btn pass" data-id="{{item._id}}" data-action="approve" bindtap="onAudit">通过</button>
+        <button class="btn reject" data-id="{{item._id}}" data-action="reject" bindtap="onAudit">驳回</button>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,89 @@
+<view class="card welcome-card">
+  <view class="greeting">{{greeting}}</view>
+</view>
+
+<view class="section-title">快捷办事</view>
+<view class="card quick-card">
+  <view
+    wx:for="{{quickList}}"
+    wx:key="code"
+    class="quick-item {{item.status === 'disabled' ? 'disabled' : ''}}"
+    data-item="{{item}}"
+    bindtap="onQuickServiceTap"
+  >
+    <view class="quick-icon">{{item.icon || "📌"}}</view>
+    <view class="quick-name">{{item.name}}</view>
+  </view>
+  <view wx:if="{{!quickList.length}}" class="quick-empty">暂无办事服务</view>
+</view>
+
+<view class="section-title">通知公告</view>
+<view class="card">
+  <view
+    class="list-row notice-row"
+    wx:for="{{noticeList}}"
+    wx:key="id"
+    data-id="{{item.id}}"
+    bindtap="goNoticeDetail"
+  >
+    <text class="tag">{{item.tag}}</text>
+    <view class="list-main">
+      <view>{{item.title}}</view>
+      <view class="meta">{{item.meta}}</view>
+    </view>
+  </view>
+  <view wx:if="{{noticeTotal > 5}}" class="more-row" bindtap="goNoticeMore">
+    <text class="more-text">更多（共 {{noticeTotal}} 条）</text>
+  </view>
+</view>
+
+<view class="section-title row-between">
+  <text>每周菜单</text>
+  <text wx:if="{{canEditMenu}}" class="edit-link" bindtap="goMenuEdit">编辑</text>
+</view>
+<view class="menu-range">{{menuRange}}</view>
+<view class="card">
+  <view class="menu-rating-tip">点击每行菜品进行匿名评分，提交后不可修改</view>
+  <view
+    class="dish-row"
+    wx:for="{{menuDishes}}"
+    wx:key="dishIndex"
+    data-dish-index="{{item.dishIndex}}"
+    bindtap="onDishTap"
+  >
+    <view class="day">{{item.day}}</view>
+    <view class="dish-col">
+      <view class="dish">{{item.dish}}</view>
+      <view class="dish-stat" wx:if="{{item.ratingCount}}">
+        平均 {{item.avgRating}} 分 · {{item.ratingCount}} 人
+      </view>
+    </view>
+    <view class="dish-action" wx:if="{{item.myScore}}">
+      <text class="dish-locked">{{item.myScore}}★</text>
+    </view>
+    <view class="dish-action dish-action-go" wx:else>
+      <text>打分</text>
+    </view>
+  </view>
+</view>
+
+<view class="mask" wx:if="{{showRatingModal}}" catchtouchmove="noop" bindtap="onCloseRatingModal">
+  <view class="rating-panel card" catchtap="noop">
+    <view class="rating-panel-title">为以下菜品打分</view>
+    <view class="rating-panel-sub">{{ratingModalTitle}}</view>
+    <view class="stars modal-stars">
+      <text
+        wx:for="{{stars}}"
+        wx:key="*this"
+        class="star {{ratingModalSelected >= item ? 'on' : ''}}"
+        data-score="{{item}}"
+        catchtap="onModalStarTap"
+      >★</text>
+    </view>
+    <view class="rating-panel-hint">选择 {{ratingModalSelected}} 分</view>
+    <view class="rating-panel-btns">
+      <button class="btn-modal-cancel" catchtap="onCloseRatingModal">取消</button>
+      <button class="btn-modal-ok" catchtap="onConfirmRating">确定</button>
+    </view>
+  </view>
+</view>

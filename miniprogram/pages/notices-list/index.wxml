@@ -1,0 +1,20 @@
+<view class="section-title">全部通知公告</view>
+<view wx:if="{{loading && !list.length}}" class="empty">加载中…</view>
+<view wx:elif="{{!list.length}}" class="empty">暂无通知</view>
+<view wx:else class="card">
+  <view
+    class="list-row"
+    wx:for="{{list}}"
+    wx:key="id"
+    data-id="{{item.id}}"
+    bindtap="onNoticeTap"
+  >
+    <text class="tag">{{item.tag}}</text>
+    <view class="list-main">
+      <view>{{item.title}}</view>
+      <view class="meta">{{item.meta}}</view>
+    </view>
+  </view>
+</view>
+<view wx:if="{{hasMore}}" class="hint">上拉加载更多</view>
+<view wx:elif="{{list.length}}" class="hint">已加载全部 {{total}} 条</view>

@@ -1,0 +1,50 @@
+[
+  {
+    "_id": "svc_medical",
+    "serviceCode": "medical",
+    "serviceName": "就医申请",
+    "icon": "🏥",
+    "description": "就医相关申请与报备",
+    "status": "enabled",
+    "showOnHomeQuick": true,
+    "sortNo": 10,
+    "createdAt": "2026-03-19T00:00:00.000Z",
+    "updatedAt": "2026-03-19T00:00:00.000Z"
+  },
+  {
+    "_id": "svc_outing",
+    "serviceCode": "outing",
+    "serviceName": "外出报备",
+    "icon": "🚶",
+    "description": "因公因私外出报备",
+    "status": "enabled",
+    "showOnHomeQuick": true,
+    "sortNo": 20,
+    "createdAt": "2026-03-19T00:00:00.000Z",
+    "updatedAt": "2026-03-19T00:00:00.000Z"
+  },
+  {
+    "_id": "svc_leave",
+    "serviceCode": "leave",
+    "serviceName": "休假申请",
+    "icon": "📅",
+    "description": "年假、事假等休假流程",
+    "status": "enabled",
+    "showOnHomeQuick": true,
+    "sortNo": 30,
+    "createdAt": "2026-03-19T00:00:00.000Z",
+    "updatedAt": "2026-03-19T00:00:00.000Z"
+  },
+  {
+    "_id": "svc_document",
+    "serviceCode": "document",
+    "serviceName": "证件办理",
+    "icon": "📇",
+    "description": "工作证、证明等证件类办理",
+    "status": "enabled",
+    "showOnHomeQuick": false,
+    "sortNo": 40,
+    "createdAt": "2026-03-19T00:00:00.000Z",
+    "updatedAt": "2026-03-19T00:00:00.000Z"
+  }
+]

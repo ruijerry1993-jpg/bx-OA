@@ -1,0 +1,33 @@
+<view class="section-title">编辑每周菜单</view>
+<view class="hint">保存后全员可见；编辑将开启新的评价周期。</view>
+<view class="card form">
+  <view class="label">周期说明</view>
+  <input
+    class="input"
+    placeholder="如：本周 · 3月17日—3月21日"
+    value="{{menuRange}}"
+    bindinput="onRangeInput"
+  />
+  <view class="label">每日菜品</view>
+  <block wx:for="{{weekMenu}}" wx:key="index">
+    <view class="row-line">
+      <input
+        class="input day"
+        placeholder="星期"
+        value="{{item.day}}"
+        data-index="{{index}}"
+        bindinput="onDayInput"
+      />
+      <input
+        class="input dish"
+        placeholder="菜品描述"
+        value="{{item.dish}}"
+        data-index="{{index}}"
+        bindinput="onDishInput"
+      />
+      <text class="rm" data-index="{{index}}" bindtap="onRemoveRow">删</text>
+    </view>
+  </block>
+  <button class="btn-add" bindtap="onAddRow">添加一行</button>
+  <button class="btn-save" bindtap="onSave">保存菜单</button>
+</view>

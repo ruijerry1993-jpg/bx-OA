@@ -1,0 +1,7 @@
+<view wx:if="{{loading}}" class="empty">加载中…</view>
+<view wx:elif="{{!detail}}" class="empty">无法加载该通知</view>
+<view wx:else class="card detail-card">
+  <view class="detail-title">{{detail.title}}</view>
+  <view class="detail-meta">{{detail.publisherName}} · {{detail.publishAt}}</view>
+  <view class="detail-body">{{detail.content}}</view>
+</view>

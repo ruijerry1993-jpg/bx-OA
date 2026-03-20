@@ -1,0 +1,154 @@
+{
+  "departments": [
+    {
+      "_id": "dept_bg",
+      "deptCode": "BG",
+      "deptName": "BG室",
+      "status": 1,
+      "createdAt": "2026-03-19T00:00:00.000Z",
+      "updatedAt": "2026-03-19T00:00:00.000Z"
+    }
+  ],
+  "users": [
+    {
+      "_openid": "oLRpJ16gW3twdp3qSCDGsAheu0H8",
+      "registrationStatus": "APPROVED",
+      "_id": "user_demo_001",
+      "userNo": "88012",
+      "realName": "解锐",
+      "birthDate": "1993-08",
+      "passportNo": "P1234567",
+      "deptId": "dept_bg",
+      "deptName": "BG室",
+      "identity": "普通馆员",
+      "avatarUrl": "",
+      "roleCodes": [
+        "staff",
+        "super_admin"
+      ],
+      "status": 1,
+      "createdAt": "2026-03-19T00:00:00.000Z",
+      "updatedAt": "2026-03-19T00:00:00.000Z"
+    },
+    {
+      "_openid": "请替换为普通用户OPENID",
+      "registrationStatus": "PENDING",
+      "_id": "user_demo_002",
+      "userNo": "88013",
+      "realName": "李四",
+      "birthDate": "1992-08",
+      "passportNo": "P7654321",
+      "deptId": "dept_bg",
+      "deptName": "BG室",
+      "identity": "普通馆员",
+      "avatarUrl": "",
+      "roleCodes": [
+        "staff"
+      ],
+      "status": 1,
+      "createdAt": "2026-03-19T00:00:00.000Z",
+      "updatedAt": "2026-03-19T00:00:00.000Z"
+    }
+  ],
+  "services": [
+    {
+      "serviceCode": "medical",
+      "serviceName": "就医申请",
+      "icon": "🏥",
+      "description": "就医相关申请与报备",
+      "status": "enabled",
+      "showOnHomeQuick": true,
+      "sortNo": 10,
+      "createdAt": "2026-03-19T00:00:00.000Z",
+      "updatedAt": "2026-03-19T00:00:00.000Z"
+    },
+    {
+      "serviceCode": "outing",
+      "serviceName": "外出报备",
+      "icon": "🚶",
+      "description": "因公因私外出报备",
+      "status": "enabled",
+      "showOnHomeQuick": true,
+      "sortNo": 20,
+      "createdAt": "2026-03-19T00:00:00.000Z",
+      "updatedAt": "2026-03-19T00:00:00.000Z"
+    },
+    {
+      "serviceCode": "leave",
+      "serviceName": "休假申请",
+      "icon": "📅",
+      "description": "年假、事假等休假流程",
+      "status": "enabled",
+      "showOnHomeQuick": true,
+      "sortNo": 30,
+      "createdAt": "2026-03-19T00:00:00.000Z",
+      "updatedAt": "2026-03-19T00:00:00.000Z"
+    },
+    {
+      "serviceCode": "document",
+      "serviceName": "证件办理",
+      "icon": "📇",
+      "description": "工作证、证明等证件类办理",
+      "status": "enabled",
+      "showOnHomeQuick": false,
+      "sortNo": 40,
+      "createdAt": "2026-03-19T00:00:00.000Z",
+      "updatedAt": "2026-03-19T00:00:00.000Z"
+    }
+  ],
+  "notices": [
+    {
+      "noticeNo": "N_20260319001",
+      "tag": "重要",
+      "title": "关于春节放假安排的通知",
+      "content": "请各部门提前做好值班安排。",
+      "publisherId": "user_demo_001",
+      "publisherName": "管理员",
+      "publishAt": "2026-03-19T00:00:00.000Z",
+      "status": 1,
+      "createdAt": "2026-03-19T00:00:00.000Z",
+      "updatedAt": "2026-03-19T00:00:00.000Z"
+    }
+  ],
+  "messages": [
+    {
+      "msgNo": "MSG_20260319001",
+      "receiverId": "user_demo_001",
+      "receiverName": "张三",
+      "msgType": "todo",
+      "title": "您有一条休假申请待审批",
+      "content": "请及时处理",
+      "bizCode": "leave_approve",
+      "bizId": "leave_1024",
+      "isRead": false,
+      "sentAt": "2026-03-19T00:00:00.000Z",
+      "createdAt": "2026-03-19T00:00:00.000Z",
+      "updatedAt": "2026-03-19T00:00:00.000Z"
+    }
+  ],
+  "configs": [
+    {
+      "configKey": "week_menu",
+      "configValue": {
+        "menuRange": "本周 · 3月17日—3月21日",
+        "menuVersion": "2026-03-19T00:00:00.000Z",
+        "weekMenu": [
+          {
+            "day": "周一",
+            "dish": "红烧排骨 · 清炒时蔬 · 紫菜汤"
+          },
+          {
+            "day": "周二",
+            "dish": "葱油鸡 · 麻婆豆腐 · 冬瓜汤"
+          },
+          {
+            "day": "周三",
+            "dish": "清蒸鱼 · 木耳山药 · 番茄蛋汤"
+          }
+        ]
+      },
+      "createdAt": "2026-03-19T00:00:00.000Z",
+      "updatedAt": "2026-03-19T00:00:00.000Z"
+    }
+  ]
+}

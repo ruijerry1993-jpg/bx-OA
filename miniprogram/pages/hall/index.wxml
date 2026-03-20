@@ -1,0 +1,46 @@
+<view class="section-title">办事大厅</view>
+<view class="card">
+
+  <!-- 加载中状态 -->
+  <view wx:if="{{loading}}" class="loading-container">
+    <view class="loading-spinner"></view>
+    <view class="loading-text">加载中...</view>
+  </view>
+
+  <!-- 错误状态 -->
+  <view wx:if="{{!loading && error}}" class="error-container">
+    <view class="error-icon">⚠️</view>
+    <view class="error-text">{{error}}</view>
+    <view class="error-actions">
+      <button class="retry-btn" bindtap="onRetryTap">重试</button>
+      <button class="contact-btn" open-type="contact">联系客服</button>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view wx:if="{{!loading && !error && isEmpty}}" class="empty-container">
+    <view class="empty-icon">📭</view>
+    <view class="empty-text">暂无可用服务</view>
+    <view class="empty-hint">请联系管理员添加服务项目</view>
+  </view>
+
+  <!-- 正常状态：服务列表 -->
+  <view
+    wx:if="{{!loading && !error && !isEmpty}}"
+    class="service-item {{item.status === 'disabled' ? 'disabled' : ''}}"
+    wx:for="{{services}}"
+    wx:key="code"
+    data-code="{{item.code}}"
+    bindtap="onServiceTap"
+  >
+    <view class="left">
+      <view class="icon">{{item.icon || "📌"}}</view>
+      <view>
+        <view class="name">{{item.name}}</view>
+        <view class="desc">{{item.desc}}</view>
+      </view>
+    </view>
+    <view class="action">提交</view>
+  </view>
+
+</view>

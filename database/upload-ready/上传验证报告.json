@@ -1,0 +1,38 @@
+{
+  "timestamp": "2026-03-20T20:14:45.240Z",
+  "overallStatus": "needs_fix",
+  "uploadPackage": "database/upload-ready/",
+  "files": [
+    {
+      "file": "departments.json",
+      "status": "✅ 正常",
+      "details": "1 条记录"
+    },
+    {
+      "file": "users.json",
+      "status": "⚠️  需修复",
+      "details": "包含OpenID占位符，需要手动修复"
+    },
+    {
+      "file": "services.json",
+      "status": "✅ 正常",
+      "details": "4 条记录"
+    },
+    {
+      "file": "notices.json",
+      "status": "✅ 正常",
+      "details": "1 条记录"
+    },
+    {
+      "file": "messages.json",
+      "status": "✅ 正常",
+      "details": "1 条记录"
+    },
+    {
+      "file": "configs.json",
+      "status": "✅ 正常",
+      "details": "1 条记录"
+    }
+  ],
+  "notes": "需要先修复问题再上传"
+}

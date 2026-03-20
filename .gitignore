@@ -1,0 +1,2 @@
+# 云函数依赖（本地可 node cloudfunctions/install-deps.js 生成）
+cloudfunctions/*/node_modules/

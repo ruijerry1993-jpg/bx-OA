@@ -1,0 +1,28 @@
+<view class="section-title">消息中心</view>
+
+<view class="tab-wrap">
+  <view
+    class="tab {{item === currentTab ? 'active' : ''}}"
+    wx:for="{{tabs}}"
+    wx:key="*this"
+    data-tab="{{item}}"
+    bindtap="onSwitchTab"
+  >
+    {{tabLabels[item]}}
+  </view>
+</view>
+
+<view class="actions">
+  <button class="btn" bindtap="onReadAll">全部已读</button>
+</view>
+
+<view class="card">
+  <view class="empty" wx:if="{{!list.length}}">暂无消息</view>
+  <view class="msg-item" wx:for="{{list}}" wx:key="id">
+    <view class="dot {{item.unread ? '' : 'hidden'}}"></view>
+    <view class="main">
+      <view class="title">{{item.title}}</view>
+      <view class="time">{{item.time}}</view>
+    </view>
+  </view>
+</view>
